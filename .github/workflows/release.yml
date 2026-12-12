@@ -112,7 +112,7 @@ jobs:
 
       - name: Build release binaries
         run: |
-          cargo build --release --target ${{ matrix.target }} -p docclear-cli -p docclear-mcp -p docclear-web
+          cargo build --release --target ${{ matrix.target }} -p docclear-cli -p docclear-mcp -p docclear-web --features docclear-cli/guomi
         env:
           RUSTFLAGS: "-C link-arg=-s"
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
